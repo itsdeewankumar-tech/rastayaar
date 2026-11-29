@@ -360,8 +360,10 @@ export function FacebookLink() {
     </a>
   );
 }
+
 export function FounderCredit() {
   const { t } = useLanguage();
+
   return (
     <section className="container-page mt-12" aria-labelledby="founder-heading">
       <div className="flex flex-col items-center gap-6 rounded-2xl border border-[#efd1be] bg-[#fff2e9] px-6 py-8 text-center sm:flex-row sm:gap-8 sm:px-9 sm:text-start">
@@ -375,22 +377,52 @@ export function FounderCredit() {
             className="size-full origin-[50%_28%] scale-[2.2] object-cover"
           />
         </div>
+
         <div className="min-w-0">
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
-            {t("Meet the founder")}
+            {t("Meet the Founder")}
           </p>
+
           <h2
             id="founder-heading"
             className="mt-2 text-2xl font-bold tracking-tight text-[#152c36] sm:text-3xl"
           >
             <bdi>Deewan Kumar</bdi>
           </h2>
-          <p className="mt-1 text-sm text-[#59666c]">{t("Founder, RastaYaar")}</p>
+
+          <p className="mt-1 text-sm font-semibold text-[#59666c]">
+            {t("Founder, RastaYaar")}
+          </p>
+
+          <p className="mt-2 text-sm font-medium text-[#59666c]">
+            {t("BS Computer Science Student at FAST-NUCES, Karachi")}
+          </p>
+
           <p className="mt-4 max-w-4xl text-sm leading-7 text-[#59666c]">
             {t(
-              "Turning everyday commuting challenges into simple digital solutions, one journey at a time. Building a smarter, more accessible public transport experience for Karachi.",
+              "A student developer passionate about solving everyday urban mobility challenges through technology. Founded RastaYaar to make Karachi's public transport easier to understand, navigate, and access through simple digital solutions. Building a smarter, more accessible commuting experience for Karachi, one journey at a time.",
             )}
           </p>
+
+          <a
+            href="https://www.linkedin.com/in/deewankumarpadwani/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Deewan Kumar on LinkedIn"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0A66C2] transition-colors hover:text-[#004182]"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10H5.67V17.34H8.34ZM7 8.74A1.55 1.55 0 1 0 7 5.64A1.55 1.55 0 0 0 7 8.74ZM18.34 17.34V13.32C18.34 11.17 17.19 10.17 15.66 10.17C14.43 10.17 13.88 10.85 13.57 11.33V10H10.9C10.94 10.85 10.9 17.34 10.9 17.34H13.57V13.24C13.57 13.02 13.59 12.8 13.65 12.64C13.85 12.19 14.22 11.73 14.85 11.73C15.68 11.73 16.01 12.36 16.01 13.28V17.34H18.34Z" />
+            </svg>
+            <span>{t("Connect on LinkedIn")}</span>
+          </a>
         </div>
       </div>
     </section>
