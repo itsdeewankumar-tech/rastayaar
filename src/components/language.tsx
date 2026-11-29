@@ -1,10 +1,18 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { canonicalPlace, URDU_PLACES } from "@/data/places";
+
 const URDU: Record<string, string> = {
   "Meet the founder": "بانی سے ملیے",
+  "Meet the Founder": "بانی سے ملیے",
   "Founder, RastaYaar": "بانی، راستہ یار",
+  "BS Computer Science Student at FAST-NUCES, Karachi":
+    "فاسٹ نیشنل یونیورسٹی (FAST-NUCES)، کراچی میں بی ایس کمپیوٹر سائنس کے طالب علم",
+  "A student developer passionate about solving everyday urban mobility challenges through technology. Founded RastaYaar to make Karachi's public transport easier to understand, navigate, and access through simple digital solutions. Building a smarter, more accessible commuting experience for Karachi, one journey at a time.":
+    "ایک طالب علم ڈویلپر جو ٹیکنالوجی کے ذریعے شہری سفر کے روزمرہ مسائل حل کرنے کا جذبہ رکھتے ہیں۔ انہوں نے راستہ یار کی بنیاد اس مقصد سے رکھی تاکہ کراچی کی عوامی ٹرانسپورٹ کو سمجھنا، اس کے روٹس تلاش کرنا اور اس کے ذریعے سفر کرنا آسان بنایا جا سکے۔ کراچی کے لیے ایک بہتر، جدید اور ہر کسی کی پہنچ میں آنے والا سفری تجربہ تشکیل دینے کی کوشش، ایک سفر سے دوسرے سفر تک۔",
   "Turning everyday commuting challenges into simple digital solutions, one journey at a time. Building a smarter, more accessible public transport experience for Karachi.":
     "روزمرہ کے سفری مسائل کو آسان ڈیجیٹل حل میں بدلنے کی کوشش، ایک سفر سے دوسرے سفر تک۔ کراچی کے لیے عوامی ٹرانسپورٹ کو زیادہ آسان، بہتر اور سب کی پہنچ میں لانے کی کاوش۔",
+  "Connect on LinkedIn": "لنکڈ اِن پر رابطہ کریں",
+
   Home: "ہوم",
   "Plan Trip": "سفر کی منصوبہ بندی",
   "Bus Routes": "بس روٹس",
@@ -202,26 +210,39 @@ const URDU: Record<string, string> = {
   "© 2026 RastaYaar. All rights reserved.": "© 2026 راستہ یار۔ جملہ حقوق محفوظ ہیں۔",
   "Search an area — Sultanabad, Korangi, Banaras…": "علاقہ تلاش کریں — سلطان آباد، کورنگی، بنارس…",
   "No area or bus matched": "کوئی علاقہ یا بس نہیں ملی",
+
   "Last updated: 2 November 2026": "آخری ترمیم: 2 نومبر 2026",
+  "Last updated: 29 November 2026": "آخری ترمیم: 29 نومبر 2026",
+  "Last updated: 3 November 2026": "آخری ترمیم: 3 نومبر 2026",
+
   "Information you provide": "آپ کی فراہم کردہ معلومات",
   "Analytics and technical information": "تجزیاتی اور تکنیکی معلومات",
   "Maps and external links": "نقشے اور بیرونی روابط",
   "Advertising and cookies": "اشتہارات اور کوکیز",
   "Your choices": "آپ کے اختیارات",
   "Policy updates": "پالیسی میں تبدیلی",
+
   "Route Data Disclaimer": "روٹ کی معلومات کی وضاحت",
-  "To report an incorrect route or suggest a correction, email":
-    "غلط روٹ کی اطلاع یا درستگی کے لیے ای میل کریں",
-  "and include the route code, stop name and supporting details where possible.":
-    "اور ممکن ہو تو بس نمبر، اسٹاپ کا نام اور متعلقہ تفصیلات شامل کریں۔",
-  "RastaYaar is an independent public-transport information project. It is not an official government transport service and is not affiliated with Google, IoBM, or any bus operator.":
-    "راستہ یار پبلک ٹرانسپورٹ کی معلومات کا ایک آزاد منصوبہ ہے۔ یہ سرکاری ٹرانسپورٹ سروس نہیں اور گوگل، آئی او بی ایم یا کسی بس آپریٹر سے وابستہ نہیں۔",
+  "Route data disclaimer": "روٹ کی معلومات کی وضاحت",
+
+  "RastaYaar is an independent, student-built public transport information project developed to make commuting easier in Karachi. It is not an official government transport service and is not affiliated with any government department, transport authority, or bus operator.":
+    "راستہ یار کراچی میں روزمرہ سفر کو آسان بنانے کے مقصد سے تیار کیا گیا ایک آزاد اور طلبہ کا بنایا ہوا عوامی ٹرانسپورٹ معلوماتی منصوبہ ہے۔ یہ کوئی سرکاری ٹرانسپورٹ سروس نہیں ہے اور نہ ہی کسی سرکاری محکمے، ٹرانسپورٹ اتھارٹی یا بس آپریٹر سے وابستہ ہے۔",
+
   "Route records may be incomplete, outdated, misspelled, or based on community-supplied information. A route listed on this site is not a guarantee that the service is currently operating, follows the exact displayed order, or stops at every listed location today.":
-    "روٹ کی معلومات نامکمل، پرانی یا عوام کی فراہم کردہ ہو سکتی ہیں۔ درج روٹ سے موجودہ سروس، عین ترتیب یا ہر مقام پر بس کے رکنے کی ضمانت نہیں دی جاتی۔",
+    "روٹ کی معلومات نامکمل، پرانی یا عوام کی فراہم کردہ ہو سکتی ہیں۔ درج کردہ روٹ موجودہ بس سروس، سفر کی درست ترتیب یا ہر مقام پر بس کے رکنے کی ضمانت نہیں دیتا۔",
+
   "Fare ranges, stop counts, interchange suggestions and travel order are estimates. We do not currently provide live vehicle tracking or guarantee real-time arrival times. Confirm routes, fares and service availability with operators or local staff before travelling.":
-    "کرایے، اسٹاپ کی تعداد، بس بدلنے کے مقامات اور سفر کی ترتیب اندازے ہیں۔ لائیو بس ٹریکنگ یا آمد کے وقت کی ضمانت نہیں۔ سفر سے پہلے مقامی طور پر تصدیق کریں۔",
+    "کرایے، اسٹاپس کی تعداد، بس تبدیل کرنے کے مقامات اور سفر کی ترتیب اندازے ہیں۔ لائیو بس ٹریکنگ یا آمد کے وقت کی ضمانت نہیں۔ سفر سے پہلے مقامی طور پر تصدیق کریں۔",
+
   "External map and search results are provided by third parties and are not verified by RastaYaar. Their availability and information may differ from the local route database.":
     "بیرونی نقشے اور تلاش کے نتائج دوسری سروسز فراہم کرتی ہیں۔ راستہ یار نے ان کی تصدیق نہیں کی اور یہ مقامی معلومات سے مختلف ہو سکتے ہیں۔",
+
+  "To report an incorrect route or suggest a correction, email":
+    "غلط روٹ کی اطلاع یا درستگی کے لیے ای میل کریں",
+
+  "and include the route code, stop name and supporting details where possible.":
+    "اور ممکن ہو تو بس نمبر، اسٹاپ کا نام اور متعلقہ تفصیلات شامل کریں۔",
+
   "Karachi Red Bus — People's Bus Service": "کراچی ریڈ بس — پیپلز بس سروس",
   "Explore Karachi's Air-conditioned government buses, Red Bus routes R-1 to R-14, connecting major city corridors.":
     "کراچی کی ایئرکنڈیشنڈ پیپلز بس سروس کے ریڈ بس روٹس اور اہم مقامات دیکھیں۔",
@@ -318,17 +339,20 @@ const URDU: Record<string, string> = {
   "Browse by service": "سروس کے لحاظ سے دیکھیں",
   "Community-reported downtown sequence and N-5 Metropole boarding connection. Confirm the stop and direction locally.":
     "عوام کی فراہم کردہ مرکزی علاقے کے اسٹاپ اور این 5 کے میٹروپول اسٹاپ کی معلومات۔ درست اسٹاپ اور سمت کی مقامی تصدیق کریں۔",
-  "Last updated: 3 November 2026": "آخری ترمیم: 3 نومبر 2026",
 };
+
 type Language = "en" | "ur";
+
 const Context = createContext({
   language: "en" as Language,
   setLanguage: (_: Language) => {},
   t: (s: string) => s,
   place: (s: string | undefined) => s ?? "",
 });
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>("en");
+
   useEffect(() => {
     try {
       if (localStorage.getItem("rastayaar-language") === "ur") setLanguage("ur");
@@ -336,27 +360,38 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       // Language preference storage may be unavailable in restricted browser contexts.
     }
   }, []);
+
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === "ur" ? "rtl" : "ltr";
+
     try {
       localStorage.setItem("rastayaar-language", language);
     } catch {
       // Language preference storage may be unavailable in restricted browser contexts.
     }
   }, [language]);
+
   const t = (s: string) => {
     if (language !== "ur") return s;
-    if (/^Estimated Rs\./.test(s)) return s.replace("Estimated Rs.", "اندازاً") + " روپے";
+    if (/^Estimated Rs\./.test(s))
+      return s.replace("Estimated Rs.", "اندازاً") + " روپے";
+
     return URDU[s.trim()] ?? s;
   };
+
   const place = (s: string | undefined) =>
     !s ? "" : language === "ur" ? (URDU_PLACES[canonicalPlace(s)] ?? s) : s;
+
   return (
-    <Context.Provider value={{ language, setLanguage, t, place }}>{children}</Context.Provider>
+    <Context.Provider value={{ language, setLanguage, t, place }}>
+      {children}
+    </Context.Provider>
   );
 }
+
 export const useLanguage = () => useContext(Context);
+
 export function T({ children }: { children: string }) {
   const { t } = useLanguage();
   return <>{t(children)}</>;
