@@ -33,7 +33,7 @@ function DisclaimerPage() {
           {""}
           <T>
             {
-              "RastaYaar is an independent public-transport information project. It is not an official government transport service and is not affiliated with Google, IoBM, or any bus operator."
+              "RastaYaar is an independent, student-built public transport information project developed to make commuting easier in Karachi. It is not an official government transport service and is not affiliated with any government department, transport authority, or bus operator."
             }
           </T>
           {""}
