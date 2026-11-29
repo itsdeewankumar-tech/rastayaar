@@ -31,10 +31,6 @@ function PrivacyPage() {
           "آپ کی زبان، محفوظ روٹس اور سفر کی تفصیلات اسی براؤزر کے لوکل اسٹوریج میں رہتی ہیں۔ یہ اکاؤنٹ سے ہم آہنگ نہیں ہوتیں۔ محفوظ روٹس کے صفحے سے اندراج ہٹائیں یا تمام معلومات کے لیے براؤزر کا سائٹ ڈیٹا صاف کریں۔",
         ],
         [
-          "تجزیات اور تکنیکی معلومات",
-          "اس منصوبے میں گوگل اینالیٹکس، ورسل اینالیٹکس اور اسپیڈ انسائٹس شامل ہیں۔ فعال ہونے پر یہ سروسز وزٹس، کارکردگی، براؤزر اور متعلقہ تکنیکی معلومات اپنی پالیسیوں کے مطابق استعمال کر سکتی ہیں۔ سرور عارضی طور پر درخواستوں کی تعداد محدود کرنے کے لیے نیٹ ورک شناخت استعمال کرتا ہے۔",
-        ],
-        [
           "رابطہ اور اختیارات",
           "فیڈبیک فارم میں درج نام، اختیاری ای میل، پیغام کی قسم، بس یا اسٹاپ اور آپ کا پیغام ریسینڈ کے ذریعے راستہ یار کو ای میل کیا جاتا ہے۔ یہ فارم معلومات کو براؤزر کے لوکل اسٹوریج میں محفوظ نہیں کرتا۔ ای میل کرنے پر بھی آپ کی بھیجی ہوئی معلومات ہمیں موصول ہوتی ہیں۔ اپنی کوکیز اور سائٹ ڈیٹا براؤزر کی سیٹنگز میں سنبھالیں۔ رازداری کے سوالات کے لیے rastayaar@gmail.com پر رابطہ کریں۔",
         ],
@@ -51,10 +47,6 @@ function PrivacyPage() {
         [
           "Language preference",
           "Your English or Urdu choice and saved routes/journeys are stored in this browser’s local storage. Saved journeys include your entered stops, optional last-mile destination and preferred bus services. They do not sync to an account. Remove individual saved entries from the Saved page or clear this site’s browser data to remove them all.",
-        ],
-        [
-          "Analytics and technical information",
-          "This project includes Google Analytics, Vercel Analytics and Speed Insights. When enabled, these providers may process visits, performance, browser and technical information under their policies. The server temporarily counts requests using a network identifier to limit excessive requests.",
         ],
         [
           "Contact and choices",
